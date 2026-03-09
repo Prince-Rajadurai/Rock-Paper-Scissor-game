@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
+    <script src="game.js" defer></script>
+    <style>
+        body {
+            height: 92vh;
+            width: 99vw;
+            background-color: rgba(0, 0, 0, 0.1);
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        div {
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        #playervsplayer {
+            display: none;
+        }
+
+        #playervscomputer {
+            display: none;
+        }
+
+        .symbol {
+            flex-direction: row;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background-image: url(colorful.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        #home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        #pvpbutton {
+            background-color: white;
+            padding: 10px;
+        }
+
+        #pvpbutton,
+        #pvcbutton {
+            font-size: 32px;
+            padding: 10px;
+            margin: 20px;
+            height: 40%;
+            width: 40%;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            padding: 1%;
+            font-size: 3rem;
+            border: 2px solid black;
+            background-color: white;
+        }
+
+        .sign {
+            height: 100px;
+            width: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            border: 2px solid black;
+            padding: 10px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        .wining {
+            font-size: 3rem;
+            border: 2px solid black;
+            padding: 1%;
+            background-color: white;
+        }
+
+        .exit {
+            cursor: pointer;
+            height: 150px;
+            width: 150px;
+        }
+
+        #winpop {
+            position: absolute;
+            height: 80%;
+            top: 1px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            width: 80%;
+            margin: 10%;
+            margin-top: 7%;
+            background-color: white;
+            z-index: 10;
+            border-radius: 50px;
+        }
+
+        #pophead {
+            font-size: 5rem;
+        }
+
+        #popbody {
+            font-size: 3rem;
+        }
+
+        #continue {
+            cursor: pointer;
+        }
+
+        #play1score,
+        #play2score {
+            box-sizing: border-box;
+            padding: 1% 4%;
+            border-left: 2px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Welcome to Rock, Paper, Scissor, Lizard & Spock game</h1>
+    </header>
+    <section>
+        <div id="home">
+            <img src="pvp.png" id="pvpbutton">
+            <img src="pvc.png" id="pvcbutton">
+        </div>
+        <div id="playervsplayer">
+            <h2 class="heading"><span>👱🏻 Player 1</span><span id="play1score">0</span></h2>
+            <div class="symbol">
+                <div class="sign" id="rock1">
+                    <img src="icon-rock.svg">
+                </div>
+                <div class="sign" id="paper1">
+                    <img src="icon-paper.svg">
+                </div>
+                <div class="sign" id="scissor1">
+                    <img src="icon-scissors.svg">
+                </div>
+                <div class="sign" id="lizard1">
+                    <img src="icon-lizard.svg">
+                </div>
+                <div class="sign" id="spock1">
+                    <img src="icon-spock.svg">
+                </div>
+            </div>
+            <h2>Choice: <span id="player1">---</span></h2>
+            <h2 class="heading"><span>🤵 Player 2</span><span id="play2score">0</span></h2>
+            <div class="symbol">
+                <div class="sign" id="rock2">
+                    <img src="icon-rock.svg">
+                </div>
+                <div class="sign" id="paper2">
+                    <img src="icon-paper.svg">
+                </div>
+                <div class="sign" id="scissor2">
+                    <img src="icon-scissors.svg">
+                </div>
+                <div class="sign" id="lizard2">
+                    <img src="icon-lizard.svg">
+                </div>
+                <div class="sign" id="spock2">
+                    <img src="icon-spock.svg">
+                </div>
+            </div>
+            <h2>Choice: <span id="player2">---</span></h2>
+            <h1 class="wining">🎉 Result 🎉</h1>
+            <h1 id="winner">---</h1>
+            <img src="exitbtn.png" class="exit" id="exit1">
+        </div>
+        <div id="playervscomputer">
+            <h2 class="heading">👱🏻 Player</h2>
+            <div class="symbol">
+                <div class="sign" id="rock">
+                    <img src="icon-rock.svg">
+                </div>
+                <div class="sign" id="paper">
+                    <img src="icon-paper.svg">
+                </div>
+                <div class="sign" id="scissor">
+                    <img src="icon-scissors.svg">
+                </div>
+                <div class="sign" id="lizard">
+                    <img src="icon-lizard.svg">
+                </div>
+                <div class="sign" id="spock">
+                    <img src="icon-spock.svg">
+                </div>
+            </div>
+            <h2>Your choice: <span id="player">---</span></h2>
+            <h2 class="heading">🖥️ Computer</h2>
+            <h2>Choice: <span id="computer">---</span></h2>
+            <h1 class="wining">🎉 Result 🎉</h1>
+            <h1 id="win">---</h1>
+            <img src="exitbtn.png" class="exit" id="exit2">
+        </div>
+    </section>
+    <div id="winpop">
+        <h1 id="pophead">🎊 Congratulation 🎊</h1>
+        <h2 id="popbody">Player <span id="who">--</span> won the match</h1>
+            <img src="rename.png" id="continue">
+    </div>
+
+</body>
+
+</html>
